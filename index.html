@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twinkle Beauty Parlour</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#fff8fb;color:#382331}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #e8cbd8;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#d63384}
+nav a{margin:0 10px;color:#573044;text-decoration:none}
+.cart{background:#d63384;color:white;border:0;padding:10px 16px;border-radius:20px;cursor:pointer}
+.hero{padding:65px 8%;background:linear-gradient(120deg,#ffe0ed,#fff1f7);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.hero h1{font-size:42px;color:#b52d70;margin-bottom:15px}
+.hero p{font-size:17px;line-height:1.6;margin-bottom:20px}
+.hero img{width:40%;max-width:350px;border-radius:25px}
+.shop{background:#d63384;color:white;padding:12px 22px;border:0;border-radius:25px;cursor:pointer}
+h2{text-align:center;margin:38px 0 20px;color:#b52d70}
+.search{text-align:center;margin:20px}
+.search input{width:80%;max-width:450px;padding:13px;border:1px solid #e7b6ce;border-radius:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;padding:20px 6% 50px}
+.card{background:white;padding:14px;border-radius:15px;text-align:center;box-shadow:0 3px 15px #ead5df}
+.card img{width:100%;height:175px;object-fit:cover;border-radius:12px}
+.card h3{margin:12px 0 7px}
+.price{color:#d63384;font-weight:bold;margin:8px}
+.card button{background:#d63384;color:white;border:0;padding:10px 17px;border-radius:20px;cursor:pointer}
+footer{text-align:center;background:#f9dce9;padding:25px}
+@media(max-width:600px){nav{display:none}.hero{flex-direction:column;text-align:center}.hero img{width:90%}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">💗 Twinkle Beauty</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+<button class="cart" onclick="showCart()">🛒 Cart (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero" id="home">
+<div>
+<h1>Glow With Confidence!</h1>
+<p>Discover your beauty with our lovely makeup and skincare collection.</p>
+<button class="shop" onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+</div>
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Makeup collection">
+</section>
+
+<h2 id="products">✨ Our Beauty Collection ✨</h2>
+<div class="search">
+<input id="search" placeholder="Search lipstick, makeup, skincare..." oninput="filterProducts()">
+</div>
+<div class="products" id="productList"></div>
+
+<footer id="contact">
+<h3>💗 Twinkle Beauty Parlour</h3>
+<p>Your beauty, our passion.</p>
+<p>Contact: Add your store contact details here</p>
+</footer>
+
+<script>
+const items=[
+{name:"Pink Lipstick",price:299,category:"Makeup",image:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"},
+{name:"Makeup Foundation",price:499,category:"Makeup",image:"https://images.unsplash.com/photo-1631214540242-7c6c5e8c6a15?w=500"},
+{name:"Beauty Face Cream",price:349,category:"Skincare",image:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"},
+{name:"Makeup Brush Set",price:399,category:"Makeup",image:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500"},
+{name:"Skincare Serum",price:599,category:"Skincare",image:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=500"},
+{name:"Beauty Powder",price:249,category:"Makeup",image:"https://images.unsplash.com/photo-1599733589046-833e8e7a3c3c?w=500"}
+];
+let cart=[];
+function displayProducts(list){
+document.getElementById("productList").innerHTML=list.map((p,i)=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<div class="price">₹${p.price}</div>
+<button onclick="addCart('${p.name}')">Add to Cart</button>
+</div>`).join("");
+}
+function addCart(name){
+cart.push(name);
+document.getElementById("count").textContent=cart.length;
+alert(name+" added to cart!");
+}
+function showCart(){
+alert(cart.length ? "Your cart:\n"+cart.join("\n") : "Your cart is empty!");
+}
+function filterProducts(){
+const q=document.getElementById("search").value.toLowerCase();
+displayProducts(items.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+}
+displayProducts(items);
+</script>
+</body>
+</html>
